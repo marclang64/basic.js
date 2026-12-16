@@ -65,11 +65,15 @@ describe("PRINT command", () => {
     expect(mockedOutputLine).toHaveBeenCalledWith("7");
   });
 
-  it("handles output separators", async () => {
-    const result = await PRINT('"HELLO";"WORLD"');
+  it.each([
+    ['"HELLO";"WORLD"', "HELLOWORLD"],
+    ['"HELLO","WORLD"', "HELLO WORLD"],
+    ['"HELLO ";"WORLD"', "HELLO WORLD"],
+  ])("handles output separators: %s", async (input, expected) => {
+    const result = await PRINT(input);
 
     expect(result.type).toBe(commandType.DEFAULT);
-    expect(mockedOutputLine).toHaveBeenCalledWith("HELLO WORLD");
+    expect(mockedOutputLine).toHaveBeenCalledWith(expected);
   });
 
   it.each(["2+", "2++3", "1.2.3", "12@34", "UNDEFINED"])(
